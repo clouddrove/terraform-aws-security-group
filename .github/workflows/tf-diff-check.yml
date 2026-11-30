@@ -33,7 +33,7 @@ jobs:
       aws_region: 'ca-central-1'
     secrets:
       BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
-  tf-checks-only_rules-example:
+  tf-checks-only-rules-example:
     if: github.actor != 'dependabot[bot]'
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
     with:
@@ -43,7 +43,7 @@ jobs:
       aws_region: 'ca-central-1'
     secrets:
       BUILD_ROLE: ${{ secrets.BUILD_ROLE }}   
-  tf-checks-prefix_list-example:
+  tf-checks-prefix-list-example:
     if: github.actor != 'dependabot[bot]'
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
     with:
