@@ -4,6 +4,13 @@ variable "name" {
   description = "Name (e.g. app or cluster)."
 }
 
+variable "name_prefix" {
+  type        = string
+  default     = null
+  description = "Prefix for the security group name."
+}
+
+
 variable "environment" {
   type        = string
   default     = ""

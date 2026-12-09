@@ -18,7 +18,7 @@ module "labels" {
 ##-----------------------------------------------------------------------------
 resource "aws_security_group" "default" {
   count                  = var.enable && var.new_sg ? 1 : 0
-  name_prefix            = format("%s-sg-", module.labels.id)
+  name_prefix            = var.name_prefix == null ? format("%s-sg-", module.labels.id) : var.name_prefix
   vpc_id                 = var.vpc_id
   description            = var.sg_description
   revoke_rules_on_delete = var.revoke_rules_on_delete
