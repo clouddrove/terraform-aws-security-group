@@ -8,8 +8,9 @@ on:
   workflow_dispatch:
 jobs:
   tfsec:
-    if: github.actor != 'dependabot[bot]'
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
     uses: clouddrove/github-shared-workflows/.github/workflows/security-tfsec.yml@v2
-    secrets: inherit
+    secrets:
+      GITHUB: ${{ secrets.GITHUB }}
     with:
       working_directory: '.'
